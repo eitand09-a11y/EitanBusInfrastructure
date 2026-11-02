@@ -49,12 +49,32 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Profile p = entity as Profile;
+            if (p != null)
+            {
+                string sqlStr = $"DELETE FROM Profile WHERE ID=@id";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", p.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Profile p = entity as Profile;
+            if (p != null)
+            {
+                string sqlStr = "INSERT INTO Profile ([first_name],[last_name],[phone_number],[email],[pass]@pass,[is_active],[city]) VALUES (@firstName,@lastName,@phone_number,@email,@isActive,@city)";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@firstName", p.First_name));
+                command.Parameters.Add(new OleDbParameter("@lastName", p.Last_name));
+                command.Parameters.Add(new OleDbParameter("@phone_number", p.Phone_number));
+                command.Parameters.Add(new OleDbParameter("@email", p.Email));
+                command.Parameters.Add(new OleDbParameter("@pass", p.Pass));
+                command.Parameters.Add(new OleDbParameter("@isActive", p.Is_active));
+                command.Parameters.Add(new OleDbParameter("@city", p.City.Id));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

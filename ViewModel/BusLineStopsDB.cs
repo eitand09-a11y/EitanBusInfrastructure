@@ -45,12 +45,28 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            BusLineStops bls = entity as BusLineStops;
+            if (bls != null)
+            {
+                string sqlStr = $"DELETE FROM BusLineStops WHERE id=@id";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", bls.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            BusLineStops bls = entity as BusLineStops;
+            if (bls != null)
+            {
+                string sqlStr = "INSERT INTO BusLineStops ([Line_number],[Stop_number],[Stop_order]) VALUES (@lineNumber,@stopNumber,@stopOrder) ";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@lineNumber", bls.Line_number.Id));
+                command.Parameters.Add(new OleDbParameter("@stopNumber", bls.Stop_number.Id));
+                command.Parameters.Add(new OleDbParameter("@stopOrder", bls.Stop_order));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

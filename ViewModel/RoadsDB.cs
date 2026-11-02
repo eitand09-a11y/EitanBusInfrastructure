@@ -49,12 +49,32 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Roads rs = entity as Roads;
+            if (rs != null)
+            {
+                string sqlStr = $"DELETE FROM Roads WHERE ID=@id";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", rs.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
-        {
-            throw new NotImplementedException();
+        {   
+            Roads rs = entity as Roads;
+            if (rs != null)
+            {
+                string sqlStr = "INSERT INTO Roads ([Start_latitude],[Start_longitude],[End_latitude],[End_longitude],[Arrival_time],[Day],[Profile_id]) VALUES (@startLatitude,@startLongitude,@endLatitude,@endLongitude,=@arrivalTime,@day@profileId)";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@startLatitude", rs.Start_latitude));
+                command.Parameters.Add(new OleDbParameter("@startLongitude", rs.Start_longitude));
+                command.Parameters.Add(new OleDbParameter("@endLatitude", rs.End_latitude));
+                command.Parameters.Add(new OleDbParameter("@endLongitude", rs.End_longitude));
+                command.Parameters.Add(new OleDbParameter("@arrivalTime", rs.Arrival_time));
+                command.Parameters.Add(new OleDbParameter("@day", rs.Day.Id));
+                command.Parameters.Add(new OleDbParameter("@profileId", rs.Profile_id.Id));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

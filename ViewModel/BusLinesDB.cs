@@ -46,12 +46,34 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            BusLines bl = entity as BusLines;
+            if (bl != null)
+            {
+                string sqlStr = $"DELETE FROM Budines WHERE ID=@id";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", bl.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            BusLines bl = entity as BusLines;
+            if (bl != null)
+            {
+                // ,[Start_stop],[End_stop]
+                // ,@start,@end
+                string sqlStr = "INSERT INTO BudLines ([Line_number],[City_id],[Average_daily_passangers],[Frequency_minutes],[Is_forward]) VALUES (@lineNumber,@cityId,@passangers,@frequency,@isForward) ";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@lineNumber", bl.Line_number));
+                command.Parameters.Add(new OleDbParameter("@cityId", bl.City_id.Id));
+                command.Parameters.Add(new OleDbParameter("@passangers", bl.Average_daily_passangers));
+                command.Parameters.Add(new OleDbParameter("@frequency", bl.Frequency_minutes));
+                command.Parameters.Add(new OleDbParameter("@isForward", bl.Is_forward));
+                //command.Parameters.Add(new OleDbParameter("@start", bl.Start_stop.Id));
+                //command.Parameters.Add(new OleDbParameter("@end", bl.End_stop.Id));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)
@@ -59,7 +81,8 @@ namespace ViewModel
             BusLines bl = entity as BusLines;
             if (bl != null)
             {
-                string sqlStr = "UPDATE BusLines SET [Line_number]=@lineNumber, [City_id]=@cityId, [Average_daily_passangers]=@passangers, [Frequency_minutes]=@frequency, [Is_forward]=@isForward, [Start_stop]=@start, [End_stop]=@end " +
+                // , [Start_stop]=@start, [End_stop]=@end
+                string sqlStr = "UPDATE BudLines SET [Line_number]=@lineNumber, [City_id]=@cityId, [Average_daily_passangers]=@passangers, [Frequency_minutes]=@frequency, [Is_forward]=@isForward " +
                     "WHERE ID=@id";
 
                 command.CommandText = sqlStr;
@@ -68,8 +91,8 @@ namespace ViewModel
                 command.Parameters.Add(new OleDbParameter("@passangers", bl.Average_daily_passangers));
                 command.Parameters.Add(new OleDbParameter("@frequency", bl.Frequency_minutes));
                 command.Parameters.Add(new OleDbParameter("@isForward", bl.Is_forward));
-                command.Parameters.Add(new OleDbParameter("@start", bl.Start_stop.Id));
-                command.Parameters.Add(new OleDbParameter("@end", bl.End_stop.Id));
+                //command.Parameters.Add(new OleDbParameter("@start", bl.Start_stop.Id));
+                //command.Parameters.Add(new OleDbParameter("@end", bl.End_stop.Id));
                 command.Parameters.Add(new OleDbParameter("@id", bl.Id));
             }
         }

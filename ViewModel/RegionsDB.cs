@@ -43,12 +43,26 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Regions r = entity as Regions;
+            if (r != null)
+            {
+                string sqlStr = $"DELETE FROM Regions WHERE id=@id";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", r.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Regions r = entity as Regions;
+            if (r != null)
+            {
+                string sqlStr = "INSERT INTO Regions ([region_name]) VALUES (@regionName)";
+
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@regionName", r.Region_name));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)
