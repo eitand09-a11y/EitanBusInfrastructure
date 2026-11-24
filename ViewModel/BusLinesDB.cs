@@ -49,7 +49,7 @@ namespace ViewModel
             BusLines bl = entity as BusLines;
             if (bl != null)
             {
-                string sqlStr = $"DELETE FROM Budines WHERE ID=@id";
+                string sqlStr = $"DELETE FROM BudLines WHERE ID=@id";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@id", bl.Id));
