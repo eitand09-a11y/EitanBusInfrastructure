@@ -61,7 +61,8 @@ namespace ViewModel
             BusStops bs = entity as BusStops;
             if (bs != null)
             {
-                string sqlStr = "INSERT INTO BusStops ([Stop_name],[Stop_number],[Longitude],[Lantitude]) VALUES (@stopName,@stopNumber,@longitude,@latitude)";
+                string sqlStr = "INSERT INTO BusStops ([Stop_name],[Stop_number],[Longitude],[Latitude]) " +
+                    "VALUES (@stopName,@stopNumber,@longitude,@latitude)";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@stopName", bs.Stop_name));

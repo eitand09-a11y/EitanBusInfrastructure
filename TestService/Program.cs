@@ -51,7 +51,7 @@ namespace TestService
             {
                 City_name = "ראשון לציון",
                 Transliteration = "Rishon LeZion",
-                Region = region,
+                Region = regions.Last(),
                 Population = 260000,
                 Cordinates = "31.9730,34.7925"
             };

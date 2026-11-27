@@ -15,7 +15,7 @@ namespace Test
                 Console.WriteLine(c.City_name + ", " + c.Region.Id);
 
             Cities cityToUpdate = cList[0];
-            cityToUpdate.Transliteration += "yyy";
+            cityToUpdate.Transliteration = "yyy";
             cdb.Update(cityToUpdate);
 
             int a = cdb.SaveChanges();
