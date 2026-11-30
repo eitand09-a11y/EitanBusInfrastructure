@@ -91,40 +91,36 @@ namespace ViewModel
             return list;
         }
 
+
         protected int SelectMax()
         {
             int maxID = 0;
-
             try
             {
                 command.Connection = connection;
-
                 if (connection.State != ConnectionState.Open)
                 {
                     connection.Open();
                 }
-
                 object result = command.ExecuteScalar();
 
-                if (result != DBNull.Value)
+                // בדיקה כפולה למקרה שהטבלה ריקה לגמרי
+                if (result != null && result != DBNull.Value)
                 {
                     maxID = Convert.ToInt32(result);
                 }
             }
             catch (Exception e)
             {
-                System.Diagnostics.Debug.WriteLine(
-                    e.Message + "\nSQL:" + command.CommandText);
+                System.Diagnostics.Debug.WriteLine(e.Message + "\nSQL:" + command.CommandText);
             }
             finally
             {
                 if (connection.State == ConnectionState.Open)
                     connection.Close();
             }
-
             return maxID;
         }
-
 
         protected virtual BaseEntity CreateModel(BaseEntity entity)
         {
