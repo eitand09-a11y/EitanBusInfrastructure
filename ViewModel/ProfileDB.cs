@@ -64,7 +64,8 @@ namespace ViewModel
             Profile p = entity as Profile;
             if (p != null)
             {
-                string sqlStr = "INSERT INTO Profile ([first_name],[last_name],[phone_number],[email],[pass]@pass,[is_active],[city]) VALUES (@firstName,@lastName,@phone_number,@email,@isActive,@city)";
+                string sqlStr = "INSERT INTO Profile ([first_name],[last_name],[phone_number],[email],[pass],[is_active],[city]) " +
+                    "VALUES (@firstName,@lastName,@phone_number,@email,@pass,@isActive,@city)";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@firstName", p.First_name));

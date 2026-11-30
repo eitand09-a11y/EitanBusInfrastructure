@@ -63,7 +63,9 @@ namespace ViewModel
             {
                 // ,[Start_stop],[End_stop]
                 // ,@start,@end
-                string sqlStr = "INSERT INTO BudLines ([Line_number],[City_id],[Average_daily_passangers],[Frequency_minutes],[Is_forward]) VALUES (@lineNumber,@cityId,@passangers,@frequency,@isForward) ";
+                string sqlStr = "INSERT INTO BudLines ([Line_number],[City_id],[Average_daily_passangers]," +
+                    "[Frequency_minutes],[Is_forward]) " +
+                    "VALUES (@lineNumber,@cityId,@passangers,@frequency,@isForward) ";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@lineNumber", bl.Line_number));

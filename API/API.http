@@ -37,3 +37,12 @@ Content-Type: application/json
 GET {{API_HostAddress}}/api/values/SelectAllBusLines
 
 ###
+
+POST {{API_HostAddress}}/api/values/InsertCity
+Content-Type: application/json
+
+{
+  //Cities
+}
+
+###

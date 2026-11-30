@@ -64,7 +64,8 @@ namespace ViewModel
             Roads rs = entity as Roads;
             if (rs != null)
             {
-                string sqlStr = "INSERT INTO Roads ([Start_latitude],[Start_longitude],[End_latitude],[End_longitude],[Arrival_time],[Day],[Profile_id]) VALUES (@startLatitude,@startLongitude,@endLatitude,@endLongitude,=@arrivalTime,@day@profileId)";
+                string sqlStr = "INSERT INTO Roads ([Start_latitude],[Start_longitude],[End_latitude],[End_longitude],[Arrival_time],[Day],[Profile_id]) " +
+                    "VALUES (@startLatitude,@startLongitude,@endLatitude,@endLongitude,@arrivalTime,@day,@profileId)";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@startLatitude", rs.Start_latitude));

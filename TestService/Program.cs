@@ -49,11 +49,12 @@ namespace TestService
 
             Cities city = new Cities
             {
-                City_name = "ראשון לציון",
-                Transliteration = "Rishon LeZion",
-                Region = regions.Last(),
-                Population = 260000,
-                Cordinates = "31.9730,34.7925"
+                
+                City_name = "1ראשון לציון מזרח",
+                Transliteration = "1Rishon LeZion Mezrach",
+                Region = regions.First(),
+                Population = 1260000,
+                Cordinates = "11.9730,34.7925"
             };
 
             int insertCity = await busService.InsertACity(city);
@@ -89,12 +90,12 @@ namespace TestService
             BusLines busLine = new BusLines
             {
                 Line_number = 100,
-                City_id = city,
+                City_id = cities.First(),
                 Average_daily_passangers = 500,
                 Frequency_minutes = 15,
                 Is_forward = true,
-                Start_stop = busStop,
-                End_stop = busStop
+                Start_stop = busStops.First(),
+                End_stop = busStops.Last()
             };
 
             int insertBusLine = await busService.InsertABusLine(busLine);
@@ -110,8 +111,8 @@ namespace TestService
 
             BusLineStops busLineStop = new BusLineStops
             {
-                Line_number = busLine,
-                Stop_number = busStop,
+                Line_number = busLines.Last(),
+                Stop_number = busStops.Last(),
                 Stop_order = 1
             };
 
@@ -134,7 +135,7 @@ namespace TestService
                 Email = "david@example.com",
                 Pass = "Test1234",
                 Is_active = true,
-                City = city
+                City = cities.Last()
             };
 
             int insertProfile = await busService.InsertAProfile(profile);
@@ -156,7 +157,7 @@ namespace TestService
                 Email = "moshe@example.com",
                 Pass = "Test1234",
                 Is_active = true,
-                City = city
+                City = cities.First()
             };
 
             int insertRepresentative = await busService.InsertACityRepresentative(representative);
@@ -177,7 +178,7 @@ namespace TestService
                 End_latitude = "31.9750",
                 End_longitude = "34.7950",
                 Arrival_time = new TimeOnly(8, 30),
-                Day = day,
+                Day = daysInWeeks.First(),
                 Profile_id = profile
             };
 
