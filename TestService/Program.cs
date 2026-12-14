@@ -123,6 +123,10 @@ namespace TestService
             int updateBusLineStop = await busService.UpdateABusLineStop(busLineStop);
             Console.WriteLine("Update Bus Line Stop: " + updateBusLineStop);
 
+            Console.WriteLine();
+            Console.WriteLine("Bus Line Stop ID: " + busLineStop.Id);
+            Console.WriteLine();
+
             // PROFILES
             ProfileList profiles = await busService.GetAllProfiles();
             Console.WriteLine(profiles.Count);
@@ -179,7 +183,7 @@ namespace TestService
                 End_longitude = "34.7950",
                 Arrival_time = new TimeOnly(8, 30),
                 Day = daysInWeeks.First(),
-                Profile_id = profile
+                Profile_id = profiles.First()
             };
 
             int insertRoad = await busService.InsertARoad(road);

@@ -173,7 +173,7 @@ namespace Service
         #region Roads
         public async Task<RoadsList> GetAllRoads()
         {
-            return await client.GetFromJsonAsync<RoadsList>(uri + "/api/values/SelectAllRoads/");
+            return await client.GetFromJsonAsync<RoadsList>(uri + "/api/values/SelectAllRoads");
         }
         public async Task<int> DeleteARoad(int id)
         {

@@ -29,7 +29,8 @@ namespace ViewModel
             r.Start_longitude = reader["Start_longitude"].ToString();
             r.End_latitude = reader["End_latitude"].ToString();
             r.End_longitude = reader["End_longitude"].ToString();
-            r.Arrival_time = TimeOnly.Parse(reader["Arrival_time"].ToString()); // המרה לTIMEONLY
+            r.Arrival_time = TimeOnly.FromDateTime(DateTime.Parse(reader["Arrival_time"].ToString()));
+            //r.Arrival_time = TimeOnly.Parse(reader["Arrival_time"].ToString()); // המרה לTIMEONLY
             r.Day = DaysInWeekDB.SelectById(Convert.ToInt32(reader["Day"]));
             r.Profile_id = ProfileDB.SelectById((int)reader["Profile_id"]);
             base.CreateModel(entity);
@@ -72,7 +73,8 @@ namespace ViewModel
                 command.Parameters.Add(new OleDbParameter("@startLongitude", rs.Start_longitude));
                 command.Parameters.Add(new OleDbParameter("@endLatitude", rs.End_latitude));
                 command.Parameters.Add(new OleDbParameter("@endLongitude", rs.End_longitude));
-                command.Parameters.Add(new OleDbParameter("@arrivalTime", rs.Arrival_time));
+                //command.Parameters.Add(new OleDbParameter("@arrivalTime", rs.Arrival_time));
+                command.Parameters.Add(new OleDbParameter("@arrivalTime", OleDbType.Date){Value = DateTime.Today.Add(rs.Arrival_time.ToTimeSpan())});
                 command.Parameters.Add(new OleDbParameter("@day", rs.Day.Id));
                 command.Parameters.Add(new OleDbParameter("@profileId", rs.Profile_id.Id));
             }
@@ -91,7 +93,8 @@ namespace ViewModel
                 command.Parameters.Add(new OleDbParameter("@startLongitude", rs.Start_longitude));
                 command.Parameters.Add(new OleDbParameter("@endLatitude", rs.End_latitude));
                 command.Parameters.Add(new OleDbParameter("@endLongitude", rs.End_longitude));
-                command.Parameters.Add(new OleDbParameter("@arrivalTime", rs.Arrival_time));
+                //command.Parameters.Add(new OleDbParameter("@arrivalTime", rs.Arrival_time));
+                command.Parameters.Add(new OleDbParameter("@arrivalTime", OleDbType.Date) { Value = DateTime.Today.Add(rs.Arrival_time.ToTimeSpan()) });
                 command.Parameters.Add(new OleDbParameter("@day", rs.Day.Id));
                 command.Parameters.Add(new OleDbParameter("@profileId", rs.Profile_id.Id));
                 command.Parameters.Add(new OleDbParameter("@id", rs.Id));
