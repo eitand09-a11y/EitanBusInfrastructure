@@ -60,7 +60,8 @@ namespace ViewModel
             BusLineStops bls = entity as BusLineStops;
             if (bls != null)
             {
-                string sqlStr = "INSERT INTO BusLineStops ([Line_number],[Stop_number],[Stop_order]) VALUES (@lineNumber,@stopNumber,@stopOrder) ";
+                string sqlStr = "INSERT INTO BusLineStops ([Line_number],[Stop_number],[Stop_order]) " +
+                    "VALUES (@lineNumber,@stopNumber,@stopOrder)";
 
                 command.CommandText = sqlStr;
                 command.Parameters.Add(new OleDbParameter("@lineNumber", bls.Line_number.Id));

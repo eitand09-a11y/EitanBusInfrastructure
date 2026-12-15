@@ -46,3 +46,21 @@ Content-Type: application/json
 }
 
 ###
+
+POST {{API_HostAddress}}/api/values/InsertBusLineStop
+Content-Type: application/json
+
+{
+  //BusLineStops
+}
+
+###
+
+POST {{API_HostAddress}}/api/values/InsertBusLineStop
+Content-Type: application/json
+
+{
+  //BusLineStops
+}
+
+###

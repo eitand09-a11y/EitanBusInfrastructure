@@ -59,6 +59,8 @@ namespace API.Controllers
         [HttpPost]
         public int InsertBusLineStop(BusLineStops busLineStops)
         {
+            Console.WriteLine("!!! INSERT BUS LINE STOP CALLED !!!");
+
             BusLineStopsDB db = new BusLineStopsDB();
             db.Insert(busLineStops);
             int x = db.SaveChanges();
