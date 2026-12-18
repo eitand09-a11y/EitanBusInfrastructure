@@ -123,10 +123,6 @@ namespace TestService
             int updateBusLineStop = await busService.UpdateABusLineStop(busLineStop);
             Console.WriteLine("Update Bus Line Stop: " + updateBusLineStop);
 
-            Console.WriteLine();
-            Console.WriteLine("Bus Line Stop ID: " + busLineStop.Id);
-            Console.WriteLine();
-
             // PROFILES
             ProfileList profiles = await busService.GetAllProfiles();
             Console.WriteLine(profiles.Count);

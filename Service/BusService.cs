@@ -16,6 +16,7 @@ namespace Service
         {
             uri = "http://localhost:5191";
             client = new HttpClient();
+            client.Timeout = TimeSpan.FromMinutes(5);
         }
 
         #region Bus Lines
@@ -173,7 +174,7 @@ namespace Service
         #region Roads
         public async Task<RoadsList> GetAllRoads()
         {
-            return await client.GetFromJsonAsync<RoadsList>(uri + "/api/values/SelectAllRoads");
+            return await client.GetFromJsonAsync<RoadsList>(uri + "/api/values/SelectAllRoads/");
         }
         public async Task<int> DeleteARoad(int id)
         {
