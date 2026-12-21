@@ -190,5 +190,26 @@ namespace Service
         }
         #endregion
 
+        #region LOGION
+        public async Task<LoginResult> Login(string email, string pass)
+        {
+            LoginRequest request = new LoginRequest
+            {
+                Email = email,
+                Pass = pass
+            };
+
+            HttpResponseMessage response =
+                await client.PostAsJsonAsync(
+                    uri + "/api/values/Login/",
+                    request);
+
+            if (!response.IsSuccessStatusCode)
+                return null;
+
+            return await response.Content.ReadFromJsonAsync<LoginResult>();
+        }
+        #endregion
+
     }
 }

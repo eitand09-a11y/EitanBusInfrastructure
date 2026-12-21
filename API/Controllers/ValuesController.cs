@@ -352,5 +352,51 @@ namespace API.Controllers
             int x = db.SaveChanges();
             return x;
         }
+
+
+        [HttpPost]
+        public IActionResult Login(LoginRequest request)
+        {
+            CityRepresentativeDB representativeDB =
+                new CityRepresentativeDB();
+
+            CityRepresentativeList representatives =
+                representativeDB.SelectAll();
+
+            CityRepresentative representative =
+                representatives.Find(p =>
+                    p.Email == request.Email &&
+                    p.Pass == request.Pass &&   
+                    p.Is_active);
+
+            if (representative != null)
+            {
+                return new JsonResult(new LoginResult
+                {
+                    User = representative,
+                    IsRepresentative = true
+                });
+            }
+
+            ProfileDB profileDB = new ProfileDB();
+
+            ProfileList profiles = profileDB.SelectAll();
+
+            Profile profile = profiles.Find(p =>
+                p.Email == request.Email &&
+                p.Pass == request.Pass &&
+                p.Is_active);
+
+            if (profile != null)
+            {
+                return new JsonResult(new LoginResult
+                {
+                    User = representative,
+                    IsRepresentative = true
+                });
+            }
+
+            return new JsonResult(null);
+        }
     }
 }

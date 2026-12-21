@@ -44,7 +44,7 @@ namespace Service
         public Task<int> DeleteADayInWeek(int id);
         public Task<int> InsertADayInWeek(DaysInWeek b);
         public Task<int> UpdateADayInWeek(DaysInWeek b);
-
+        
         // Profiles
         public Task<ProfileList> GetAllProfiles();
         public Task<int> DeleteAProfile(int id);
@@ -62,5 +62,8 @@ namespace Service
         public Task<int> DeleteARoad(int id);
         public Task<int> InsertARoad(Roads b);
         public Task<int> UpdateARoad(Roads b);
+
+        // LOGIN
+        Task<LoginResult> Login(string email, string pass);
     }
 }
